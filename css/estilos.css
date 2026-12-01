@@ -136,5 +136,9 @@ progress { width: 100%; height: 10px; accent-color: var(--anfitrion); }
   .chat-flotante { position: static; width: auto; margin: 8px; }
   .estado-partida { gap: 8px; font-size: .8rem; }
   .cabecera-lobby h1 { font-size: 2rem; }
+  /* Escena simplificada: etiquetas compactas (sin subtítulo ni KPIs; la ficha se abre al pulsar) */
+  .escena .sl-etq, .escena .sl-etq * { font-size: 8px !important; line-height: 1.15 !important; }
+  .escena .sl-etq { padding: 1px 4px !important; }
+  .escena .sl-mini, .escena .sl-kpi { display: none !important; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
