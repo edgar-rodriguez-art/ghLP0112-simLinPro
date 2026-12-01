@@ -1,0 +1,1041 @@
+{
+ "formato": "simlinpro-eurostat-respaldo",
+ "sintetico": true,
+ "nota": "Valores plausibles generados sin conexión: la API de Eurostat no era accesible desde el entorno de desarrollo (proxy 403). El anfitrión puede sustituirlos ejecutando la app con conexión (se guardan en caché) o reemplazando este archivo con datos reales con el mismo formato.",
+ "generado": "2026-12-01",
+ "geo": "ES",
+ "ultimoPeriodo": "2026-09",
+ "series": {
+  "produccion": {
+   "dataset": "sts_inpr_m (s_adj=CA, unit=I21)",
+   "C10": [
+    {
+     "periodo": "2023-10",
+     "valor": 109.4
+    },
+    {
+     "periodo": "2023-11",
+     "valor": 108.5
+    },
+    {
+     "periodo": "2023-12",
+     "valor": 102.9
+    },
+    {
+     "periodo": "2024-01",
+     "valor": 99.8
+    },
+    {
+     "periodo": "2024-02",
+     "valor": 101.6
+    },
+    {
+     "periodo": "2024-03",
+     "valor": 107.5
+    },
+    {
+     "periodo": "2024-04",
+     "valor": 103.2
+    },
+    {
+     "periodo": "2024-05",
+     "valor": 105.5
+    },
+    {
+     "periodo": "2024-06",
+     "valor": 107.0
+    },
+    {
+     "periodo": "2024-07",
+     "valor": 103.5
+    },
+    {
+     "periodo": "2024-08",
+     "valor": 95.2
+    },
+    {
+     "periodo": "2024-09",
+     "valor": 102.4
+    },
+    {
+     "periodo": "2024-10",
+     "valor": 104.5
+    },
+    {
+     "periodo": "2024-11",
+     "valor": 101.0
+    },
+    {
+     "periodo": "2024-12",
+     "valor": 98.3
+    },
+    {
+     "periodo": "2025-01",
+     "valor": 97.0
+    },
+    {
+     "periodo": "2025-02",
+     "valor": 99.8
+    },
+    {
+     "periodo": "2025-03",
+     "valor": 106.5
+    },
+    {
+     "periodo": "2025-04",
+     "valor": 101.4
+    },
+    {
+     "periodo": "2025-05",
+     "valor": 105.3
+    },
+    {
+     "periodo": "2025-06",
+     "valor": 105.7
+    },
+    {
+     "periodo": "2025-07",
+     "valor": 102.0
+    },
+    {
+     "periodo": "2025-08",
+     "valor": 94.3
+    },
+    {
+     "periodo": "2025-09",
+     "valor": 104.5
+    },
+    {
+     "periodo": "2025-10",
+     "valor": 109.6
+    },
+    {
+     "periodo": "2025-11",
+     "valor": 107.2
+    },
+    {
+     "periodo": "2025-12",
+     "valor": 105.9
+    },
+    {
+     "periodo": "2026-01",
+     "valor": 98.2
+    },
+    {
+     "periodo": "2026-02",
+     "valor": 98.8
+    },
+    {
+     "periodo": "2026-03",
+     "valor": 104.0
+    },
+    {
+     "periodo": "2026-04",
+     "valor": 100.3
+    },
+    {
+     "periodo": "2026-05",
+     "valor": 104.8
+    },
+    {
+     "periodo": "2026-06",
+     "valor": 105.6
+    },
+    {
+     "periodo": "2026-07",
+     "valor": 105.0
+    },
+    {
+     "periodo": "2026-08",
+     "valor": 98.1
+    },
+    {
+     "periodo": "2026-09",
+     "valor": 106.3
+    }
+   ],
+   "C13": [
+    {
+     "periodo": "2023-10",
+     "valor": 94.4
+    },
+    {
+     "periodo": "2023-11",
+     "valor": 91.4
+    },
+    {
+     "periodo": "2023-12",
+     "valor": 79.5
+    },
+    {
+     "periodo": "2024-01",
+     "valor": 80.0
+    },
+    {
+     "periodo": "2024-02",
+     "valor": 83.9
+    },
+    {
+     "periodo": "2024-03",
+     "valor": 88.1
+    },
+    {
+     "periodo": "2024-04",
+     "valor": 80.8
+    },
+    {
+     "periodo": "2024-05",
+     "valor": 83.5
+    },
+    {
+     "periodo": "2024-06",
+     "valor": 84.4
+    },
+    {
+     "periodo": "2024-07",
+     "valor": 80.9
+    },
+    {
+     "periodo": "2024-08",
+     "valor": 59.4
+    },
+    {
+     "periodo": "2024-09",
+     "valor": 82.7
+    },
+    {
+     "periodo": "2024-10",
+     "valor": 81.0
+    },
+    {
+     "periodo": "2024-11",
+     "valor": 78.8
+    },
+    {
+     "periodo": "2024-12",
+     "valor": 68.9
+    },
+    {
+     "periodo": "2025-01",
+     "valor": 72.8
+    },
+    {
+     "periodo": "2025-02",
+     "valor": 80.1
+    },
+    {
+     "periodo": "2025-03",
+     "valor": 82.0
+    },
+    {
+     "periodo": "2025-04",
+     "valor": 76.8
+    },
+    {
+     "periodo": "2025-05",
+     "valor": 80.5
+    },
+    {
+     "periodo": "2025-06",
+     "valor": 79.7
+    },
+    {
+     "periodo": "2025-07",
+     "valor": 76.0
+    },
+    {
+     "periodo": "2025-08",
+     "valor": 57.8
+    },
+    {
+     "periodo": "2025-09",
+     "valor": 84.3
+    },
+    {
+     "periodo": "2025-10",
+     "valor": 88.2
+    },
+    {
+     "periodo": "2025-11",
+     "valor": 84.9
+    },
+    {
+     "periodo": "2025-12",
+     "valor": 72.8
+    },
+    {
+     "periodo": "2026-01",
+     "valor": 73.6
+    },
+    {
+     "periodo": "2026-02",
+     "valor": 77.4
+    },
+    {
+     "periodo": "2026-03",
+     "valor": 80.5
+    },
+    {
+     "periodo": "2026-04",
+     "valor": 77.8
+    },
+    {
+     "periodo": "2026-05",
+     "valor": 79.7
+    },
+    {
+     "periodo": "2026-06",
+     "valor": 76.7
+    },
+    {
+     "periodo": "2026-07",
+     "valor": 72.7
+    },
+    {
+     "periodo": "2026-08",
+     "valor": 56.9
+    },
+    {
+     "periodo": "2026-09",
+     "valor": 79.4
+    }
+   ],
+   "C26": [
+    {
+     "periodo": "2023-10",
+     "valor": 115.3
+    },
+    {
+     "periodo": "2023-11",
+     "valor": 112.9
+    },
+    {
+     "periodo": "2023-12",
+     "valor": 99.8
+    },
+    {
+     "periodo": "2024-01",
+     "valor": 93.0
+    },
+    {
+     "periodo": "2024-02",
+     "valor": 102.8
+    },
+    {
+     "periodo": "2024-03",
+     "valor": 106.3
+    },
+    {
+     "periodo": "2024-04",
+     "valor": 90.6
+    },
+    {
+     "periodo": "2024-05",
+     "valor": 96.4
+    },
+    {
+     "periodo": "2024-06",
+     "valor": 94.6
+    },
+    {
+     "periodo": "2024-07",
+     "valor": 90.6
+    },
+    {
+     "periodo": "2024-08",
+     "valor": 68.1
+    },
+    {
+     "periodo": "2024-09",
+     "valor": 94.7
+    },
+    {
+     "periodo": "2024-10",
+     "valor": 96.5
+    },
+    {
+     "periodo": "2024-11",
+     "valor": 91.6
+    },
+    {
+     "periodo": "2024-12",
+     "valor": 78.5
+    },
+    {
+     "periodo": "2025-01",
+     "valor": 76.4
+    },
+    {
+     "periodo": "2025-02",
+     "valor": 75.7
+    },
+    {
+     "periodo": "2025-03",
+     "valor": 82.5
+    },
+    {
+     "periodo": "2025-04",
+     "valor": 76.3
+    },
+    {
+     "periodo": "2025-05",
+     "valor": 84.0
+    },
+    {
+     "periodo": "2025-06",
+     "valor": 78.7
+    },
+    {
+     "periodo": "2025-07",
+     "valor": 74.0
+    },
+    {
+     "periodo": "2025-08",
+     "valor": 56.7
+    },
+    {
+     "periodo": "2025-09",
+     "valor": 74.3
+    },
+    {
+     "periodo": "2025-10",
+     "valor": 83.0
+    },
+    {
+     "periodo": "2025-11",
+     "valor": 79.0
+    },
+    {
+     "periodo": "2025-12",
+     "valor": 68.5
+    },
+    {
+     "periodo": "2026-01",
+     "valor": 71.2
+    },
+    {
+     "periodo": "2026-02",
+     "valor": 81.4
+    },
+    {
+     "periodo": "2026-03",
+     "valor": 91.3
+    },
+    {
+     "periodo": "2026-04",
+     "valor": 85.6
+    },
+    {
+     "periodo": "2026-05",
+     "valor": 85.9
+    },
+    {
+     "periodo": "2026-06",
+     "valor": 78.3
+    },
+    {
+     "periodo": "2026-07",
+     "valor": 76.3
+    },
+    {
+     "periodo": "2026-08",
+     "valor": 61.7
+    },
+    {
+     "periodo": "2026-09",
+     "valor": 83.5
+    }
+   ]
+  },
+  "precios": {
+   "dataset": "sts_inpp_m (s_adj=NSA, unit=I21, mercado interior)",
+   "C10": [
+    {
+     "periodo": "2023-10",
+     "valor": 124.1
+    },
+    {
+     "periodo": "2023-11",
+     "valor": 124.4
+    },
+    {
+     "periodo": "2023-12",
+     "valor": 124.6
+    },
+    {
+     "periodo": "2024-01",
+     "valor": 125.4
+    },
+    {
+     "periodo": "2024-02",
+     "valor": 126.3
+    },
+    {
+     "periodo": "2024-03",
+     "valor": 127.1
+    },
+    {
+     "periodo": "2024-04",
+     "valor": 126.9
+    },
+    {
+     "periodo": "2024-05",
+     "valor": 127.4
+    },
+    {
+     "periodo": "2024-06",
+     "valor": 127.7
+    },
+    {
+     "periodo": "2024-07",
+     "valor": 128.0
+    },
+    {
+     "periodo": "2024-08",
+     "valor": 127.2
+    },
+    {
+     "periodo": "2024-09",
+     "valor": 126.9
+    },
+    {
+     "periodo": "2024-10",
+     "valor": 127.9
+    },
+    {
+     "periodo": "2024-11",
+     "valor": 128.6
+    },
+    {
+     "periodo": "2024-12",
+     "valor": 128.9
+    },
+    {
+     "periodo": "2025-01",
+     "valor": 129.9
+    },
+    {
+     "periodo": "2025-02",
+     "valor": 130.2
+    },
+    {
+     "periodo": "2025-03",
+     "valor": 129.1
+    },
+    {
+     "periodo": "2025-04",
+     "valor": 129.0
+    },
+    {
+     "periodo": "2025-05",
+     "valor": 128.7
+    },
+    {
+     "periodo": "2025-06",
+     "valor": 129.2
+    },
+    {
+     "periodo": "2025-07",
+     "valor": 129.8
+    },
+    {
+     "periodo": "2025-08",
+     "valor": 129.3
+    },
+    {
+     "periodo": "2025-09",
+     "valor": 129.1
+    },
+    {
+     "periodo": "2025-10",
+     "valor": 130.0
+    },
+    {
+     "periodo": "2025-11",
+     "valor": 130.1
+    },
+    {
+     "periodo": "2025-12",
+     "valor": 130.3
+    },
+    {
+     "periodo": "2026-01",
+     "valor": 130.3
+    },
+    {
+     "periodo": "2026-02",
+     "valor": 130.7
+    },
+    {
+     "periodo": "2026-03",
+     "valor": 131.6
+    },
+    {
+     "periodo": "2026-04",
+     "valor": 132.9
+    },
+    {
+     "periodo": "2026-05",
+     "valor": 132.9
+    },
+    {
+     "periodo": "2026-06",
+     "valor": 133.0
+    },
+    {
+     "periodo": "2026-07",
+     "valor": 133.2
+    },
+    {
+     "periodo": "2026-08",
+     "valor": 132.9
+    },
+    {
+     "periodo": "2026-09",
+     "valor": 132.1
+    }
+   ],
+   "C13": [
+    {
+     "periodo": "2023-10",
+     "valor": 116.3
+    },
+    {
+     "periodo": "2023-11",
+     "valor": 115.6
+    },
+    {
+     "periodo": "2023-12",
+     "valor": 115.6
+    },
+    {
+     "periodo": "2024-01",
+     "valor": 116.1
+    },
+    {
+     "periodo": "2024-02",
+     "valor": 116.3
+    },
+    {
+     "periodo": "2024-03",
+     "valor": 116.1
+    },
+    {
+     "periodo": "2024-04",
+     "valor": 116.2
+    },
+    {
+     "periodo": "2024-05",
+     "valor": 116.4
+    },
+    {
+     "periodo": "2024-06",
+     "valor": 117.1
+    },
+    {
+     "periodo": "2024-07",
+     "valor": 117.6
+    },
+    {
+     "periodo": "2024-08",
+     "valor": 118.1
+    },
+    {
+     "periodo": "2024-09",
+     "valor": 118.3
+    },
+    {
+     "periodo": "2024-10",
+     "valor": 118.0
+    },
+    {
+     "periodo": "2024-11",
+     "valor": 118.6
+    },
+    {
+     "periodo": "2024-12",
+     "valor": 119.2
+    },
+    {
+     "periodo": "2025-01",
+     "valor": 119.4
+    },
+    {
+     "periodo": "2025-02",
+     "valor": 119.3
+    },
+    {
+     "periodo": "2025-03",
+     "valor": 119.7
+    },
+    {
+     "periodo": "2025-04",
+     "valor": 119.8
+    },
+    {
+     "periodo": "2025-05",
+     "valor": 120.0
+    },
+    {
+     "periodo": "2025-06",
+     "valor": 120.6
+    },
+    {
+     "periodo": "2025-07",
+     "valor": 120.6
+    },
+    {
+     "periodo": "2025-08",
+     "valor": 120.8
+    },
+    {
+     "periodo": "2025-09",
+     "valor": 120.7
+    },
+    {
+     "periodo": "2025-10",
+     "valor": 120.4
+    },
+    {
+     "periodo": "2025-11",
+     "valor": 120.5
+    },
+    {
+     "periodo": "2025-12",
+     "valor": 120.4
+    },
+    {
+     "periodo": "2026-01",
+     "valor": 120.9
+    },
+    {
+     "periodo": "2026-02",
+     "valor": 121.0
+    },
+    {
+     "periodo": "2026-03",
+     "valor": 121.0
+    },
+    {
+     "periodo": "2026-04",
+     "valor": 120.9
+    },
+    {
+     "periodo": "2026-05",
+     "valor": 121.1
+    },
+    {
+     "periodo": "2026-06",
+     "valor": 121.4
+    },
+    {
+     "periodo": "2026-07",
+     "valor": 121.4
+    },
+    {
+     "periodo": "2026-08",
+     "valor": 120.9
+    },
+    {
+     "periodo": "2026-09",
+     "valor": 120.8
+    }
+   ],
+   "C26": [
+    {
+     "periodo": "2023-10",
+     "valor": 107.4
+    },
+    {
+     "periodo": "2023-11",
+     "valor": 107.6
+    },
+    {
+     "periodo": "2023-12",
+     "valor": 107.9
+    },
+    {
+     "periodo": "2024-01",
+     "valor": 108.6
+    },
+    {
+     "periodo": "2024-02",
+     "valor": 108.8
+    },
+    {
+     "periodo": "2024-03",
+     "valor": 108.7
+    },
+    {
+     "periodo": "2024-04",
+     "valor": 108.0
+    },
+    {
+     "periodo": "2024-05",
+     "valor": 108.0
+    },
+    {
+     "periodo": "2024-06",
+     "valor": 106.9
+    },
+    {
+     "periodo": "2024-07",
+     "valor": 106.9
+    },
+    {
+     "periodo": "2024-08",
+     "valor": 107.4
+    },
+    {
+     "periodo": "2024-09",
+     "valor": 108.1
+    },
+    {
+     "periodo": "2024-10",
+     "valor": 107.8
+    },
+    {
+     "periodo": "2024-11",
+     "valor": 108.2
+    },
+    {
+     "periodo": "2024-12",
+     "valor": 108.1
+    },
+    {
+     "periodo": "2025-01",
+     "valor": 108.2
+    },
+    {
+     "periodo": "2025-02",
+     "valor": 108.1
+    },
+    {
+     "periodo": "2025-03",
+     "valor": 108.6
+    },
+    {
+     "periodo": "2025-04",
+     "valor": 108.6
+    },
+    {
+     "periodo": "2025-05",
+     "valor": 109.1
+    },
+    {
+     "periodo": "2025-06",
+     "valor": 109.3
+    },
+    {
+     "periodo": "2025-07",
+     "valor": 108.9
+    },
+    {
+     "periodo": "2025-08",
+     "valor": 108.6
+    },
+    {
+     "periodo": "2025-09",
+     "valor": 108.7
+    },
+    {
+     "periodo": "2025-10",
+     "valor": 108.5
+    },
+    {
+     "periodo": "2025-11",
+     "valor": 108.6
+    },
+    {
+     "periodo": "2025-12",
+     "valor": 108.9
+    },
+    {
+     "periodo": "2026-01",
+     "valor": 108.2
+    },
+    {
+     "periodo": "2026-02",
+     "valor": 108.6
+    },
+    {
+     "periodo": "2026-03",
+     "valor": 107.9
+    },
+    {
+     "periodo": "2026-04",
+     "valor": 108.0
+    },
+    {
+     "periodo": "2026-05",
+     "valor": 109.2
+    },
+    {
+     "periodo": "2026-06",
+     "valor": 109.7
+    },
+    {
+     "periodo": "2026-07",
+     "valor": 109.3
+    },
+    {
+     "periodo": "2026-08",
+     "valor": 108.7
+    },
+    {
+     "periodo": "2026-09",
+     "valor": 109.2
+    }
+   ]
+  },
+  "ipca": {
+   "dataset": "prc_hicp_minr (coicop18=TOTAL, unit=I25)",
+   "TOTAL": [
+    {
+     "periodo": "2023-11",
+     "valor": 95.39
+    },
+    {
+     "periodo": "2023-12",
+     "valor": 95.37
+    },
+    {
+     "periodo": "2024-01",
+     "valor": 95.75
+    },
+    {
+     "periodo": "2024-02",
+     "valor": 95.92
+    },
+    {
+     "periodo": "2024-03",
+     "valor": 96.28
+    },
+    {
+     "periodo": "2024-04",
+     "valor": 96.69
+    },
+    {
+     "periodo": "2024-05",
+     "valor": 96.69
+    },
+    {
+     "periodo": "2024-06",
+     "valor": 96.8
+    },
+    {
+     "periodo": "2024-07",
+     "valor": 97.26
+    },
+    {
+     "periodo": "2024-08",
+     "valor": 97.66
+    },
+    {
+     "periodo": "2024-09",
+     "valor": 97.64
+    },
+    {
+     "periodo": "2024-10",
+     "valor": 97.77
+    },
+    {
+     "periodo": "2024-11",
+     "valor": 98.03
+    },
+    {
+     "periodo": "2024-12",
+     "valor": 98.41
+    },
+    {
+     "periodo": "2025-01",
+     "valor": 98.59
+    },
+    {
+     "periodo": "2025-02",
+     "valor": 99.07
+    },
+    {
+     "periodo": "2025-03",
+     "valor": 99.42
+    },
+    {
+     "periodo": "2025-04",
+     "valor": 99.72
+    },
+    {
+     "periodo": "2025-05",
+     "valor": 100.07
+    },
+    {
+     "periodo": "2025-06",
+     "valor": 100.26
+    },
+    {
+     "periodo": "2025-07",
+     "valor": 100.34
+    },
+    {
+     "periodo": "2025-08",
+     "valor": 100.26
+    },
+    {
+     "periodo": "2025-09",
+     "valor": 100.45
+    },
+    {
+     "periodo": "2025-10",
+     "valor": 100.55
+    },
+    {
+     "periodo": "2025-11",
+     "valor": 100.61
+    },
+    {
+     "periodo": "2025-12",
+     "valor": 100.66
+    },
+    {
+     "periodo": "2026-01",
+     "valor": 100.82
+    },
+    {
+     "periodo": "2026-02",
+     "valor": 101.42
+    },
+    {
+     "periodo": "2026-03",
+     "valor": 101.6
+    },
+    {
+     "periodo": "2026-04",
+     "valor": 102.0
+    },
+    {
+     "periodo": "2026-05",
+     "valor": 102.22
+    },
+    {
+     "periodo": "2026-06",
+     "valor": 102.52
+    },
+    {
+     "periodo": "2026-07",
+     "valor": 102.37
+    },
+    {
+     "periodo": "2026-08",
+     "valor": 102.83
+    },
+    {
+     "periodo": "2026-09",
+     "valor": 103.1
+    },
+    {
+     "periodo": "2026-10",
+     "valor": 103.12
+    }
+   ]
+  }
+ }
+}
