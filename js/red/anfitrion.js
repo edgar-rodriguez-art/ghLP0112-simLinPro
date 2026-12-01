@@ -33,12 +33,19 @@ export class Anfitrion {
     this._timers = [];
   }
 
+  /** Abre la sala. Se resuelve cuando el servidor de señalización confirma el código (o falla). */
   async abrir(modo) {
-    this.servidor = await crearServidor(this.codigo, {
-      alConexion: (c) => this._nuevaConexion(c),
-      alError: (e) => this.alError(e),
-      alListo: () => this.alActualizar(),
-    }, modo);
+    let listo = false;
+    await new Promise((resolver, rechazar) => {
+      Promise.resolve(crearServidor(this.codigo, {
+        alConexion: (c) => this._nuevaConexion(c),
+        alError: (e) => {
+          this.bitacora.registrar('ERROR_RED', { tipo: e?.type ?? String(e?.message ?? e) }, this.estado.ronda);
+          if (!listo) rechazar(e); else this.alError(e);
+        },
+        alListo: () => { listo = true; resolver(); this.alActualizar(); },
+      }, modo)).then((srv) => { this.servidor = srv; }, rechazar);
+    });
     this._timers.push(setInterval(() => this._tick(), 200));
     this._timers.push(setInterval(() => this._difundirEstado(), RED.frecuenciaEstadoMs));
     return this;
@@ -53,7 +60,7 @@ export class Anfitrion {
   // ---------- Conexiones ----------
 
   _nuevaConexion(conn) {
-    const j = { conn, alias: null, actorId: null, latencia: null, listo: false, conectadoEn: Date.now() };
+    const j = { conn, alias: null, actorId: null, latencia: null, listo: false, conectadoEn: Date.now(), ultimaVez: Date.now() };
     this.jugadores.set(conn.id, j);
     conn.alRecibir((datos) => this._mensaje(j, datos));
     conn.alCerrar(() => this._desconexion(j));
@@ -116,6 +123,7 @@ export class Anfitrion {
   }
 
   _mensaje(j, bruto) {
+    j.ultimaVez = Date.now();
     const v = validarMensajeCliente(bruto);
     if (!v.ok) { this._rechazo(j, v.error); return; }
     const m = v.msg;
@@ -180,7 +188,7 @@ export class Anfitrion {
     j.actorId = actor.id;
     this.bitacora.registrar('CONEXION', { alias, actorId: actor.id, recuperado: Boolean(reserva) }, this.estado.ronda);
     j.conn.enviar(crearMensaje('BIENVENIDA', {
-      idJugador: j.conn.id, rol: actor.id, tipo: actor.tipo, sector: actor.sector,
+      idJugador: j.conn.id, rol: actor.id, tipoActor: actor.tipo, sector: actor.sector,
       sala: this.codigo, semilla: this.estado.semilla, config: this.estado.config,
       estadoInicial: snapshotParaRol(this.estado, actor.id), parametros: PARAMETROS[actor.tipo],
       proveedores: PROVEEDORES, chat: this.chat.filter((c) => c.para === undefined || c.para === actor.id).slice(-20),
@@ -287,7 +295,20 @@ export class Anfitrion {
     return t;
   }
 
+  /** Latido: WebRTC no siempre avisa del cierre remoto; sin PING en 3 intervalos se da por desconectado. */
+  _comprobarLatidos() {
+    const limite = Date.now() - RED.intervaloPingMs * 3.5;
+    for (const j of [...this.jugadores.values()]) {
+      if (j.ultimaVez < limite) {
+        this.bitacora.registrar('LATIDO_PERDIDO', { alias: j.alias, actorId: j.actorId }, this.estado.ronda);
+        this._desconexion(j);
+        try { j.conn.cerrar(); } catch { /* ya cerrada */ }
+      }
+    }
+  }
+
   _tick() {
+    this._comprobarLatidos();
     if (!this.iniciada || this.pausada || this.estado.fase === 'fin') return;
     const f = this.estado.fase;
     let terminar = this.tiempoRestanteFase() <= 0;

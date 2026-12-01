@@ -84,7 +84,9 @@ export function variantes(estado, actor, param) {
   }
   const salida = [];
   for (const x of r) {
-    const val = validarParametro(estado, actor, param, typeof x === 'number' ? (def.tipo === 'entero' ? Math.round(x / (def.paso ?? 1)) * (def.paso ?? 1) : round2(x)) : x);
+    const paso = def.paso ?? 1;
+    const redondeado = typeof x === 'number' ? (paso >= 1 ? Math.round(x / paso) * paso : round2(x)) : x;
+    const val = validarParametro(estado, actor, param, redondeado);
     if (val.ok && val.valor !== v && !salida.includes(val.valor)) salida.push(val.valor);
   }
   return salida;

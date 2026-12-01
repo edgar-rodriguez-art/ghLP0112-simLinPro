@@ -4,7 +4,7 @@ import { PREFIJO_PEER, RED } from '../config.js';
 
 /** Opciones de PeerJS: STUN públicos; servidor propio opcional con ?peerhost=&peerport=&peerpath=&peersecure= */
 export function opcionesPeer(params = new URLSearchParams(globalThis.location?.search ?? '')) {
-  const o = { debug: params.get('debug') === '1' ? 2 : 1, config: { iceServers: RED.servidoresIce } };
+  const o = { debug: params.get('debug') === '1' ? 2 : 0, config: { iceServers: RED.servidoresIce } };
   if (params.get('peerhost')) {
     o.host = params.get('peerhost');
     o.port = Number(params.get('peerport') ?? 443);

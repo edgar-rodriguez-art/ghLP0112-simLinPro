@@ -12,7 +12,7 @@ export const ROLES_DESEABLES = ['productor-pan', 'productor-textil', 'productor-
 export const TAM_MAX_MENSAJE = 16 * 1024;
 
 export function crearMensaje(tipo, datos = {}) {
-  return { tipo, v: VERSION_PROTOCOLO, ts: Date.now(), ...datos };
+  return { ...datos, tipo, v: VERSION_PROTOCOLO, ts: Date.now() };
 }
 
 /** Genera un código de sala de 6 caracteres legibles (sin 0/O ni 1/I). */

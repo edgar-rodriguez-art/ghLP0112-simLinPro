@@ -35,13 +35,22 @@ export class Cliente {
       this._fijarEstado('cerrado');
       this.alMensaje({ tipo: this.cerradaPorAnfitrion ? 'SALA_CERRADA' : 'CONEXION_PERDIDA' });
     });
-    this._ping = setInterval(() => this.enviar('PING', { t: performance.now(), latencia: this.latencia }), RED.intervaloPingMs);
+    this.ultimaVez = Date.now();
+    this._ping = setInterval(() => {
+      this.enviar('PING', { t: performance.now(), latencia: this.latencia });
+      // Latido: si el anfitrión no responde en 4 intervalos, se considera perdida la conexión.
+      if (Date.now() - this.ultimaVez > RED.intervaloPingMs * 4) {
+        this.bitacora?.registrar('LATIDO_PERDIDO', {});
+        this.conn.cerrar();
+      }
+    }, RED.intervaloPingMs);
     return this;
   }
 
   _fijarEstado(e) { this.estadoConexion = e; this.alEstadoConexion(e); }
 
   _recibir(d) {
+    this.ultimaVez = Date.now();
     const v = validarMensajeAnfitrion(d);
     if (!v.ok) { this.bitacora?.registrar('MENSAJE_RECHAZADO', { error: v.error }); return; }
     const m = v.msg;
