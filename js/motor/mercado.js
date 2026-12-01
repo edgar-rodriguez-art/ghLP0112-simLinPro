@@ -41,7 +41,7 @@ export function elegirDistribuidor(estado, comprador, rng) {
   if (anterior) {
     const servicioPrevio = estado.historial.at(-1)?.kpis[comprador.id]?.servicio ?? 100;
     const masBarata = Math.min(...ofertas.map((o) => o.precio));
-    const umbral = comprador.params.prioridad === 'precio' ? 1.06 : 1.15;
+    const umbral = comprador.params.prioridad === 'precio' ? 1.05 : 1.1;
     if (servicioPrevio >= 70 && anterior.precio <= masBarata * umbral && !rng.bernoulli(0.05)) return anterior;
   }
   const prioridad = comprador.params.prioridad;
@@ -130,8 +130,11 @@ export function ventaMayorista(estado, rng) {
         if (resto <= 0) break;
         if (x.a < x.q) { x.a++; resto--; }
       }
-      prod.r.rotura = true;
-      eventos.push({ tipo: 'ROTURA', datos: { actorId: prod.id, sector: s, activa: true, faltante: total - disponible } });
+      // Rotura significativa: falta más del 5 % de lo pedido (el faltante siempre queda en el fill rate).
+      if (total - disponible > total * 0.05) {
+        prod.r.rotura = true;
+        eventos.push({ tipo: 'ROTURA', datos: { actorId: prod.id, sector: s, activa: true, faltante: total - disponible } });
+      }
     }
     const precio = prod.params.precioVenta;
     for (const x of asignaciones) {
@@ -144,7 +147,7 @@ export function ventaMayorista(estado, rng) {
       d.costeMedio[s] = round2((d.costeMedio[s] * stockPrevio + precio * x.a) / (stockPrevio + x.a));
       d.stock[s] += x.a;
       d.r.comprado += x.a;
-      d.r.costes += x.a * precio;
+      d.r.compras = (d.r.compras ?? 0) + x.a * precio; // pago al productor (el coste se imputa al vender)
       eventos.push({ tipo: 'CAMION', datos: { ruta: 'mayorista', sector: s, desde: prod.id, hasta: d.id, cantidad: x.a } });
     }
   }
@@ -182,6 +185,8 @@ export function entregas(estado, rng) {
   const quedan = [];
   for (const e of estado.enRuta) {
     if (e.llegada <= estado.ronda) {
+      const dist = estado.actores[e.distribuidor];
+      if (dist) dist.r.costes += e.cantidad * (e.costeUnit ?? dist.costeMedio[e.sector]);
       registrarEntrega(estado, e, e.cantidad, estado.ronda - e.ronda);
       eventos.push({ tipo: 'CAMION', datos: { ruta: 'entrega', sector: e.sector, desde: e.distribuidor, hasta: e.comprador, cantidad: e.cantidad, retrasado: true } });
     } else quedan.push(e);
@@ -202,6 +207,7 @@ export function entregas(estado, rng) {
       const q = Math.min(p.pendiente, d.stock[p.sector], capacidad);
       if (q <= 0) continue;
       d.stock[p.sector] -= q;
+      const costeUnit = d.costeMedio[p.sector]; // coste de la mercancía vendida (se imputa al entregar)
       p.pendiente -= q;
       capacidad -= q;
       // Cada camión (carga de hasta capacidadCamion) puede retrasarse por separado.
@@ -216,10 +222,11 @@ export function entregas(estado, rng) {
         else aTiempo += carga;
       }
       if (tarde > 0) {
-        estado.enRuta.push({ ...p, cantidad: tarde, llegada: estado.ronda + 1 });
+        estado.enRuta.push({ ...p, cantidad: tarde, llegada: estado.ronda + 1, costeUnit });
         eventos.push({ tipo: 'RETRASO', datos: { actorId: d.id, hacia: p.comprador, sector: p.sector, cantidad: tarde } });
       }
       if (aTiempo > 0) {
+        d.r.costes += aTiempo * costeUnit;
         registrarEntrega(estado, p, aTiempo, estado.ronda - p.ronda);
         eventos.push({ tipo: 'CAMION', datos: { ruta: 'entrega', sector: p.sector, desde: d.id, hasta: p.comprador, cantidad: aTiempo } });
       }

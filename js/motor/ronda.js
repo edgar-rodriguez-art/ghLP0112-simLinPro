@@ -65,6 +65,8 @@ export function responderPropuesta(estado, idPropuesta, acepta, { actorId, porBo
     if (a && a.controlador === 'bot') {
       a.bloqueos = a.bloqueos ?? {};
       for (const k of Object.keys(p.cambios)) a.bloqueos[k] = estado.ronda + (p.horizonte ?? 5) - 1;
+      // El margen aceptado pasa a ser el objetivo propio del distribuidor bot.
+      if (a.tipo === 'distribuidor' && 'margen' in p.cambios && a.bot) a.bot.margen = p.cambios.margen;
     }
   }
   return [{ tipo: 'PROPUESTA_RESPUESTA', datos: { id: p.id, actorId: p.actorId, acepta, porBot } }];

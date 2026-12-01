@@ -55,26 +55,28 @@ export function decidirProductor(estado, p, rng) {
     p.rachaFaltante = ultimo.rotura ? (p.rachaFaltante ?? 0) + 1 : 0;
     p.rachaExceso = p.stockProducto > demanda * 2.5 ? (p.rachaExceso ?? 0) + 1 : 0;
   }
+  // Turnos: sube si hay faltante dos rondas seguidas; baja si sobra producto y la capacidad máxima lo permite.
+  const capMax = PARAMETROS.productor.capacidad.porSector[p.sector] * 1.25;
   let turnos = p.params.turnos;
   if (p.rachaFaltante >= 2 && turnos < 3) { turnos++; p.rachaFaltante = 0; }
-  else if (p.rachaExceso >= 2 && turnos > 1 && p.params.capacidad * (turnos - 1) >= demanda * 0.9) { turnos--; p.rachaExceso = 0; }
+  else if (p.rachaExceso >= 2 && turnos > 1 && capMax * (turnos - 1) >= demanda * 1.1) { turnos--; p.rachaExceso = 0; }
   if (turnos !== p.params.turnos) cambios.turnos = turnos;
 
-  // Ritmo planificado por turno: producir la demanda y corregir el stock de producto hacia ~1 ronda de demanda.
-  const capMax = PARAMETROS.productor.capacidad.porSector[p.sector] * 1.25;
-  const objetivoProd = demanda * 1.05 + (demanda - p.stockProducto) * 0.5;
-  const capacidad = clamp(redondearA(objetivoProd / turnos, 5), 10, capMax);
+  // Ritmo planificado por turno (suavizado): producir la demanda y llevar el stock hacia ~1 ronda de demanda.
+  const objetivoProd = demanda * 1.05 + (demanda - p.stockProducto) * 0.4;
+  const capacidad = clamp(redondearA((0.5 * p.params.capacidad * turnos + 0.5 * objetivoProd) / turnos, 5), 10, capMax);
   if (capacidad !== p.params.capacidad) cambios.capacidad = enRango('productor', 'capacidad', capacidad);
 
-  // Política (s, S) sobre el insumo.
-  const consumo = Math.min((cambios.capacidad ?? p.params.capacidad) * turnos, demanda * 1.05);
-  const s = redondearA(consumo * (prov.plazo + 1) * 1.15, 5);
-  const S = redondearA(consumo * 2.2, 5);
+  // Política (s, S) sobre el insumo, dimensionada con el ritmo planificado (no solo con la demanda).
+  const ritmo = capacidad * turnos;
+  const consumo = Math.min(ritmo, demanda * 1.05);
+  const s = redondearA(Math.max(ritmo, demanda) * (prov.plazo + 1) * 1.1, 5);
+  const S = redondearA(Math.max(ritmo, demanda) * 2.5, 5);
   cambios.puntoPedido = enRango('productor', 'puntoPedido', s);
   cambios.cantidadPedido = enRango('productor', 'cantidadPedido', S);
 
   // Lote: que quepan al menos 4 lotes por ronda.
-  const maxLote = Math.max(5, Math.floor(((cambios.capacidad ?? p.params.capacidad) * turnos) / 4 / 5) * 5);
+  const maxLote = Math.max(5, Math.floor(ritmo / 4 / 5) * 5);
   if (p.params.tamanoLote > maxLote) cambios.tamanoLote = enRango('productor', 'tamanoLote', maxLote);
 
   // Precio = coste unitario × (1 + margen objetivo) con ruido, suavizado.
@@ -96,9 +98,16 @@ export function decidirDistribuidor(estado, dist) {
     return h.length ? Math.max(media(h), h.at(-1)) : 0;
   });
   const total = demandas.reduce((a, b) => a + b, 0);
-  const cambios = { margen: dist.bot.margen };
+  // Precio: si se queda sin clientes, baja el margen para recuperarlos; si los tiene, vuelve a su objetivo.
+  const ultimaRonda = estado.historial.at(-1)?.kpis[dist.id];
+  const sinDemanda = ultimaRonda ? ultimaRonda.demandado === 0 : false;
+  dist.rachaSinDemanda = sinDemanda ? (dist.rachaSinDemanda ?? 0) + 1 : 0;
+  const margen = dist.rachaSinDemanda >= 2 ? Math.max(5, dist.params.margen - 2) : Math.min(dist.bot.margen, dist.params.margen + 1);
+  const cambios = { margen };
+  // Sin clientes, reduce la flota (coste fijo) pero conserva capacidad para recuperarlos.
+  if (total === 0 && dist.rachaSinDemanda >= 2) cambios.camiones = 2;
   if (total > 0) {
-    const ss = enRango('distribuidor', 'stockSeguridad', redondearA(media(demandas.filter((x) => x > 0)) * 0.4, 5));
+    const ss = enRango('distribuidor', 'stockSeguridad', redondearA(media(demandas.filter((x) => x > 0)) * 0.5, 5));
     if (Math.abs(ss - dist.params.stockSeguridad) > dist.params.stockSeguridad * 0.2) cambios.stockSeguridad = ss;
     const pendiente = estado.pedidosCompra.filter((p) => p.distribuidor === dist.id).reduce((a, p) => a + p.pendiente, 0);
     // Mantiene al menos 3 camiones: los clientes pueden cambiar de distribuidor de un día para otro.
@@ -114,7 +123,8 @@ export function demandaBot(estado, c, rng) {
   const meses = Math.floor(Math.max(0, estado.ronda - 1) / DIAS_POR_MES);
   const tendencia = Math.pow(1 + (m.tendencia ?? 0), meses / 12);
   const estac = m.estacionalidad?.[mes] ?? 1;
-  const vol = Math.max(0.01, m.volatilidad ?? 0.03) * 2 * (estado.config.volatilidad ?? 1);
+  // Ruido diario: la volatilidad mensual de Eurostat escalada (un día es más ruidoso que la media de un mes).
+  const vol = Math.max(0.01, m.volatilidad ?? 0.03) * 4 * (estado.config.volatilidad ?? 1);
   const ruido = Math.max(0.2, 1 + rng.normal(0, vol));
   // Si hay compradores humanos del mismo sector, el bot reduce su cuota para que el mercado no se dispare.
   const humanos = actoresDeTipo(estado, 'comprador').filter((x) => x.params.sector === s && x.controlador === 'jugador').length;
