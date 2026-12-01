@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SimLinPro · líneas de producción low-poly multijugador</title>
+  <meta name="description" content="Simulación multijugador low-poly 3D de líneas de producción (panadería, textil y ensamble electrónico) con datos de Eurostat y Monte Carlo.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23E8913A' d='M16 3 29 10v12L16 29 3 22V10z'/%3E%3Cpath fill='%237D3CAA' d='M14 8h4v14h-4z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./css/estilos.css">
+  <!-- Dependencias por CDN (jsDelivr) con versión exacta fijada -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+      "peerjs": "https://cdn.jsdelivr.net/npm/peerjs@1.5.5/+esm"
+    }
+  }
+  </script>
+  <script type="module" src="./js/main.js"></script>
+</head>
+<body>
+  <a class="saltar" href="#panel">Saltar al panel</a>
+  <main id="lobby" class="lobby"></main>
+  <div id="app" class="app" hidden>
+    <header id="barra" class="barra" role="banner"></header>
+    <div id="escena" class="escena" aria-label="Vista 3D de la simulación"></div>
+    <aside id="panel" class="panel" aria-label="Panel del rol" tabindex="-1"></aside>
+    <section id="ficha" class="ficha" hidden aria-live="polite"></section>
+    <section id="chat-jugador" class="chat-flotante" hidden aria-label="Chat con el anfitrión">
+      <h2 class="visualmente-oculto">Chat con el anfitrión</h2>
+    </section>
+    <div id="anuncio-fase" class="visualmente-oculto" aria-live="polite"></div>
+  </div>
+  <noscript>SimLinPro necesita JavaScript y un navegador moderno (Chrome, Edge, Firefox o Safari).</noscript>
+</body>
+</html>
