@@ -1,0 +1,16 @@
+name: Pruebas
+on:
+  push:
+  pull_request:
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Pruebas del motor (sin compilar nada)
+        run: node --test tests/
+      - name: Partida solo con bots
+        run: node tools/simular.mjs --rondas 30 --semilla 1 --sin-archivo --silencio
