@@ -185,7 +185,9 @@ async function pedirSerie(fetchFn, clave, codigos, detalles, timeoutMs) {
       detalles.push({ serie: clave, dataset: cand.dataset, estado: 'ok', filtros: cand.filtros, faltan, actualizado: json.updated ?? null });
       return series;
     } catch (e) {
-      detalles.push({ serie: clave, dataset: cand.dataset, estado: `error: ${e?.message ?? e}`.slice(0, 120) });
+      detalles.push({ serie: clave, dataset: cand.dataset, estado: `error de red: ${e?.message ?? e}`.slice(0, 120) });
+      // Error de red o CORS: la API no es accesible; no tiene sentido probar más candidatos.
+      return null;
     }
   }
   return null;
@@ -204,11 +206,11 @@ export async function cargarDatosMercado({
   const detalles = [];
   if (usarApi && fetchFn) {
     const codigos = SECTORES.map((s) => DATOS_SECTOR[s].nace);
-    const [produccion, precios, ipca] = await Promise.all([
-      pedirSerie(fetchFn, 'produccion', codigos, detalles, timeoutMs),
-      pedirSerie(fetchFn, 'precios', codigos, detalles, timeoutMs),
-      pedirSerie(fetchFn, 'ipca', [], detalles, timeoutMs),
-    ]);
+    // Primero la producción: si la API no responde, se pasa directamente al respaldo.
+    const produccion = await pedirSerie(fetchFn, 'produccion', codigos, detalles, timeoutMs);
+    const [precios, ipca] = produccion
+      ? await Promise.all([pedirSerie(fetchFn, 'precios', codigos, detalles, timeoutMs), pedirSerie(fetchFn, 'ipca', [], detalles, timeoutMs)])
+      : [null, null];
     if (produccion && precios) {
       const series = { produccion, precios, ipca: ipca ?? undefined };
       const ultimo = Object.values(produccion).map((s) => s.at(-1)?.periodo).filter(Boolean).sort().at(-1) ?? null;
